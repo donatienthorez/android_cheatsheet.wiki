@@ -1,9 +1,7 @@
 
-## Activities ##
+## Activity lifecycle ###
 
-### Activity lifecycle ###
-
-#### Methods and when they are called ####
+### Methods and when they are called ###
     protected void onCreate(Bundle savedInstanceState);
 
 Called when the activity is first created. This is where you should do all of your normal static set up: 
@@ -38,7 +36,7 @@ The final call you receive before your activity is destroyed. This can happen ei
 
 The full diagram can be find [here](https://developer.android.com/images/activity_lifecycle.png)
 
-#### Some common situations ####
+### Some common situations ###
 
 * The user opens the app
 >    onCreate() -> onStart() ->  onResume()
@@ -53,3 +51,17 @@ The full diagram can be find [here](https://developer.android.com/images/activit
 > onPause -> onStop() -> onStop() -> onDestroy() -> onCreate() -> onStart() -> onResume()
 
 > The activity is destroyed and recreated, this can be changed by setting the configChanges parameter in the Manifest.
+
+## Define activity as launch activity
+```xml
+    <manifest ... >
+	<application ... >
+		<activity android:name=".yourActivityName"> 
+			<intent-filter> 
+				<action android:name="android.intent.action.MAIN"/> 
+				category android:name="android.intent.category.LAUNCHER"/>
+			</intent-filter> 
+		</activity>
+	</application ... >
+    </manifest >
+```
