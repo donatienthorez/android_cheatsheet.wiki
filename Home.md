@@ -44,10 +44,15 @@ The full diagram can be find [here](https://developer.android.com/images/activit
 #### Some common situations ####
 
 * The user opens the app
-    onCreate() -> onStart() ->  onResume()
+>    onCreate() -> onStart() ->  onResume()
 
 * The user presses home button (App is to the background)
-    onPaused() -> onStop()
+>    onPaused() -> onStop()
 
 * The user reopens the app (background to foreground)
-    onRestart() -> onStart() -> onResume()
+>    onRestart() -> onStart() -> onResume()
+
+* The user turn his phone (orientation changed)
+> onPause -> onStop() -> onStop() -> onDestroy() -> onCreate() -> onStart() -> onResume()
+
+> The activity is destroyed and recreated, this can be changed by setting the configChanges parameter in the Manifest.
